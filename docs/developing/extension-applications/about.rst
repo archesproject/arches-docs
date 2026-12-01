@@ -18,6 +18,7 @@ applications are stand-alone tools and are **not intended to combined as compone
 Examples of (Comprehensive) Arches Applications
 -----------------------------------------------
 * `Arches for HERs <https://www.archesproject.org/arches-for-hers/>`_
+* `Arches Lingo <https://github.com/archesproject/arches-lingo>`_
 * `Arches for Science <https://www.archesproject.org/arches-for-science/>`_
 * `Arches for Reference and Sample Collections (RaSColls) <https://www.archesproject.org/rascolls/>`_
 
