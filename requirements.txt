@@ -1,8 +1,5 @@
-Sphinx==4.2.0
-sphinx_rtd_theme==0.5.2
-docutils==0.16
-readthedocs-sphinx-ext==2.1.4
+pydata-sphinx-theme==0.24.0
+readthedocs-sphinx-ext==2.2.5
 sphinxcontrib-httpdomain
+sphinx-autobuild==2025.8.25
 requests[security]
-
-sphinx-autobuild
