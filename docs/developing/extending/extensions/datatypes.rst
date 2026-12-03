@@ -114,9 +114,13 @@ new DataType.
         use. Browse them `here
         <https://fontawesome.com/icons?d=gallery>`_.
 :modulename:
-        **Required** This should always be set to ``datatypes.py``
-        unless you've developed your own Python module to hold your
-        many DataTypes, in which case you'll know what to put here.
+        **Required** The filename of the Python file that contains
+        this ``details`` dictionary and your DataType class, for example
+        ``sample_datatype.py``. The file must be in your project's
+        ``datatypes`` directory (e.g.
+        ``/myproject/myproject/datatypes/sample_datatype.py``). When you
+        register the DataType, Arches sets this value from the file you
+        pass to ``--source``.
 :classname:
         **Required** The name of the Python class implementing your
         datatype, located in your DataType's Python file below these
@@ -341,9 +345,19 @@ behave differently.
 .. note::
 
    Option ids and display strings share one lookup, so a display string
-   should not also be another record's id. Display strings should also
-   be unique, otherwise an import that uses the display string will
-   match an arbitrary record.
+   should not also be another record's id. ``BaseExternalDomainDataType``
+   does not check that ids or display strings are unique; that is up to
+   your implementation. The simplest way is to enforce it on your model,
+   for example with ``unique=True`` on the relevant fields. If two
+   records share a display string, a value that uses that string will
+   match only one of them.
+
+   ``BaseExternalDomainDataType`` does not currently support
+   internationalized display values. It expects a single display string
+   per record, and matches values against that string. If your options
+   need labels in more than one language, override the relevant methods
+   in your subclass (for example ``lookup_record``,
+   ``get_display_value``, and ``validate``) to support your use case.
 
 .. important::
 
@@ -401,12 +415,10 @@ register the widget first. A widget definition for the example above:
         "datatype": "currency"
     }
 
-Then register both:
-
-.. code-block:: bash
-
-    python manage.py widget register --source myproject/widgets/currency-widget.json
-    python manage.py datatype register --source myproject/datatypes/currency.py
+Then register the widget and the DataType as described in
+:ref:`Registering your DataType`. To update or unregister an External
+Domain DataType later, use the same commands as for any other DataType
+(see :ref:`datatype commands`).
 
 Make sure the model behind ``get_options_queryset`` exists, and its
 migrations have been applied, before you register the DataType.
