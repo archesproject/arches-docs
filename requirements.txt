@@ -1,6 +1,6 @@
-Sphinx<6 # latest pydata theme (0.12.0) is not compatible with Sphinx > 6
-pydata-sphinx-theme==0.12.0
-readthedocs-sphinx-ext==2.1.4
+pydata-sphinx-theme==0.24.0
+readthedocs-sphinx-ext==2.2.5
 sphinxcontrib-httpdomain
+sphinx-autobuild==2025.8.25
 requests[security]
 vue-lexer==0.0.4
