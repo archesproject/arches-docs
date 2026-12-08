@@ -130,6 +130,7 @@ html_theme_options = {
   "icon_links": [
         {
             "name": "Arches Community Forum",
+            "alt_text": "Get help, share news, participate in development",
             "url": "https://community.archesproject.org",
             # Icon class (if "type": "fontawesome"), or path to local image (if "type": "local")
             "icon": "fa-solid fa-users",
@@ -137,6 +138,7 @@ html_theme_options = {
         },
         {
             "name": "Arches Project Home",
+            "alt_text": "Background, governance, news, and more",
             "url": "https://archesproject.org",
             # Icon class (if "type": "fontawesome"), or path to local image (if "type": "local")
             "icon": "fa-solid fa-home",
@@ -144,9 +146,9 @@ html_theme_options = {
         }
    ],
    "logo": {
-        "text": "",
-        "image_dark": "images/Arches-Logo_TM.png",
-        "alt_text": "Arches Documentation",
+        "name": "Arches Documentation Home",
+        "alt_text": "Arches Logo, Documentation Home",
+        "image_dark": "Arches-Logo_TM.png",
     },
 }
 
@@ -183,6 +185,10 @@ html_favicon = 'images/favicon.ico'
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
+
+html_css_files = [
+    'css/custom.css',
+]
 
 # Add any extra paths that contain custom files (such as robots.txt or
 # .htaccess) here, relative to this directory. These files are copied
