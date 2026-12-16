@@ -869,6 +869,55 @@ Directly inserting our records into the new Arches view will look something like
 
     In this case, "Primary" is being given to every name type, because your legacy database did not have more than one name per resource. 
 
+Arches 8.2 integrates the Controlled Lists as a preferred tool to manage controlled vocabularies and domain value lists (see: :ref:`arches-controlled-lists-app`). You can use the Relational Views feature to import and update Controlled List buisness data. However, you will need to properly express JSON-formatted Controlled List data that includes **all of the label data** associated with a given Controlled List item referenced in your business data. For example, if you want to add a Controlled List item as tile data using Arches Relational Views, the JSON for the Controlled List Item will need to include all of the ``prefLabel`` and ``altLabel`` values in each language listed in a ``labels`` key.
+
+Here's an example of a JSON formatted object for a Controlled List Item that would be used with Arches relational views.
+
+.. code-block:: json
+
+    {
+        "uri": "http://vocab.getty.edu/aat/300015045",
+        "list_id": "9a2ee63b-d696-4686-979b-994597790289", 
+        "labels": [
+            {
+                "id": "25979f0c-53a1-4cb8-ab2b-1a90b6a43eec", 
+                "value": "aquarelle (peinture)", 
+                "language_id": "fr", 
+                "list_item_id": "1914c881-21d4-4de3-8637-301b2178ebec", 
+                "valuetype_id": "prefLabel"
+            }, 
+            {
+                "id": "0de6fe26-8b75-43a4-b22e-d3d4a8ef8d11", 
+                "value": "aguarela", 
+                "language_id": "pt", 
+                "list_item_id": "1914c881-21d4-4de3-8637-301b2178ebec", 
+                "valuetype_id": "prefLabel"
+            }, 
+            {
+                "id": "7d0f709c-de54-4619-80bc-348a7327bbc5", 
+                "value": "Aquarell", 
+                "language_id": "de", 
+                "list_item_id": "1914c881-21d4-4de3-8637-301b2178ebec", 
+                "valuetype_id": "prefLabel"
+            }, 
+            {
+                "id": "0795dc51-f2de-4df7-966b-a8c61d5cfa3e", 
+                "value": "paint, watercolor", 
+                "language_id": "en", 
+                "list_item_id": "1914c881-21d4-4de3-8637-301b2178ebec", 
+                "valuetype_id": "prefLabel"
+            },
+            {
+                "id": "3342a2e7-17a6-4942-8ec1-1bd53571bc87", 
+                "value": "watercolor (paint)", 
+                "language_id": "en", 
+                "list_item_id": "1914c881-21d4-4de3-8637-301b2178ebec", 
+                "valuetype_id": "altLabel"
+            }
+        ]
+    }
+
+
 
 .. note::
 
