@@ -40,7 +40,7 @@ Arches requires the following software packages to be installed and available. U
     - **macOS** (See :ref:`macOS and GDAL, GEOS` below)
 :GEOS >= 3.8:
     - See the above GDAL installation instructions above for Windows and macOS
-:Node.js 20.14.x (recommended): - Installation: https://nodejs.org/ (choose the installer appropriate to your operating system).
+:Node.js 24.15.x (26 is recommended) with npm >=11: - Installation: https://nodejs.org/ (choose the installer appropriate to your operating system).
 
 To support long-running task management, like large user downloads, you must install a Celery broker like RabbitMQ or Redis:
 
