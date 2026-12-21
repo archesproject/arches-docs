@@ -347,6 +347,85 @@ Imports a mapping file for a particular resource model. This will be
 used as the export mapping file for a resource by default (e.g. for
 search export).
 
+validate the database
+---------------------
+.. code-block:: bash
+
+    python manage.py validate [--codes <code> ...] [--fix <code> ...] [--fix-all]
+                              [--export] [--export-dir <dir>] [--limit <n>] [-v {0,1,2,3}]
+
+--codes        One or more error codes to check, e.g. ``--codes 1016 1017``. Defaults to all checks.
+--fix          One or more error codes to fix, e.g. ``--fix 1012 1017``. Only the listed checks are run.
+--fix-all      Apply every available fix action. Checks without a fix are reported as ``N/A``.
+--export       After a fix modifies one or more graphs, export those graphs as JSON. Only applies with ``--fix`` or ``--fix-all``.
+--export-dir   Directory to write exported graphs to. Defaults to the current working directory. Only applies with ``--export``.
+--limit        Maximum number of affected rows to print per check. Implies ``--verbosity 2``. Does not affect fix actions.
+-v             Verbosity. Use ``-v 2`` to list the affected rows for each check.
+
+Checks an Arches database against a set of data integrity checks and prints a
+report. By default the command only reports; nothing is changed unless ``--fix``
+or ``--fix-all`` is passed. Each line of the report shows whether a check passed,
+its error code, the number of affected rows, whether it is fixable (or, when
+fixing, whether it was fixed), and a description.
+
+The following checks are available:
+
+=====  ===========================================================  ========
+Code   Description                                                  Fixable?
+=====  ===========================================================  ========
+1005   Nodes with ontologies found in graphs without ontologies     No
+1012   Node Groups without contained nodes                          Yes
+1013   Node Groups without a grouping node                          No
+1014   Publication missing for language                             Yes
+1016   Nodes with excess widgets                                    Yes
+1017   Nodes missing widgets                                        Yes
+1020   Nodes with invalid default values                            No
+=====  ===========================================================  ========
+
+The fix actions are:
+
+* **1012** deletes the empty node groups.
+* **1014** republishes the affected graphs (``graph publish --update``) so a
+  publication exists for every language in ``settings.LANGUAGES``.
+* **1016** removes duplicate card/node/widget records so each node has a single
+  widget. If some duplicates cannot be resolved automatically the fix is reported
+  as ``Partial``.
+* **1017** backfills a card/node/widget record for each node that collects data
+  (its datatype has a default widget) but has no widget. Each new record uses the
+  datatype's default widget and default config, is labeled with the node name, and
+  is placed after the existing widgets on the node's card. Published graphs are
+  republished afterward; unpublished graphs are not published by this fix. Nodes
+  are skipped, and the fix reported as not done, when the graph has an unpromoted
+  draft (promoting the draft would discard the backfill), when the node group has
+  no card, or when the datatype has no default widget. Run with ``-v 2`` to list
+  each backfilled node.
+
+Fixes change the database only. When a fix modifies graphs, the command lists
+the affected graph slugs so you can re-export them to your package or source
+control. Pass ``--export`` to export them automatically
+(using ``packages -o export_graphs``):
+
+.. code-block:: bash
+
+    # Report on every check, listing affected rows
+    python manage.py validate -v 2
+
+    # Check only for nodes with missing widgets
+    python manage.py validate --codes 1017
+
+    # Backfill missing widgets and export the modified graphs to ./pkg/graphs/resource_models
+    python manage.py validate --fix 1017 --export --export-dir pkg/graphs/resource_models
+
+Requesting ``--fix`` for a check that has no fix action, or for a check that
+currently passes, raises an error; ``--fix-all`` skips these instead.
+
+.. note::
+
+    Arches applications can extend this command with their own checks. For
+    example, when ``arches.extensions.vue_components`` is installed (see
+    :ref:`Applications Bundled with Arches`), its ``validate`` command adds check ``2001``
+    (widgets without a mapping to a Vue component).
+
 
 Ontology Commands
 =================
