@@ -7,6 +7,7 @@ Command Line Reference
 + `Import Commands`_
 + `Export Commands`_
 + `Managing Functions, DataTypes, Widgets, and Card Components`_
++ `Graph Migration Commands`_
 + `Other Useful Django Commands`_
 
 This page serves as a quick reference guide for working with Arches
@@ -425,6 +426,54 @@ currently passes, raises an error; ``--fix-all`` skips these instead.
     example, when ``arches.extensions.vue_components`` is installed (see
     :ref:`Applications Bundled with Arches`), its ``validate`` command adds check ``2001``
     (widgets without a mapping to a Vue component).
+
+
+Graph Migration Commands
+========================
+
+These commands version and apply the graphs an Arches application owns. See
+:ref:`Graph Migrations` for how to adopt them.
+
+managing graph migrations
+-------------------------
+
+.. code-block:: bash
+
+    python manage.py makegraphmigrations <app_label> [--graph <graph slug or id> ...] [--name <name>]
+                                         [--dry-run] [--check]
+
+--graph, -g    Id or slug of a graph to bring under this application's graph migrations. Repeatable.
+--name, -n     Name for the generated migration.
+--dry-run      Show what would be generated, and write nothing.
+--check        Exit non-zero if this database has graph changes no graph migration describes. Writes nothing.
+
+Generates graph migrations for an application from the graphs in the database.
+
+.. code-block:: bash
+
+    python manage.py migrategraphs [<app_label> [<migration_name>]] [--database <alias>]
+                                   [--fake] [--force] [--plan]
+
+--database       Database to migrate. Defaults to the ``default`` database.
+--fake           Record migrations as applied without running them.
+--force          Go ahead where a refusal offers ``--force``: skip changes to what is no longer
+                 here, discard unpublished Graph Designer changes, unapply nodegroups that still
+                 have tiles, mark tile changes as applied without running them, or start from the
+                 earliest migration this database's graph matches.
+--plan           Print the operations that would run, and exit.
+
+Applies graph migrations. Pass ``migration_name`` to bring the application to that migration,
+or ``zero`` to unapply all of them.
+
+.. code-block:: bash
+
+    python manage.py showgraphmigrations [<app_label> ...] [--database <alias>] [--list | --plan]
+
+--database     Database to inspect. Defaults to the ``default`` database.
+--list, -l     List migrations by application (the default).
+--plan, -p     List migrations in the order they would be applied.
+
+Lists graph migrations and whether each is applied.
 
 
 Ontology Commands
