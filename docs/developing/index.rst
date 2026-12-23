@@ -45,6 +45,7 @@ If you are considering software development to customize Arches, please read the
     reference/node-value-api
     reference/command-line-reference
     reference/data-model
+    reference/graph-migrations
     reference/import-export
     reference/search-components
 
