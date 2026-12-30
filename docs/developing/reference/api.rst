@@ -131,6 +131,14 @@ To allow others to connect to your Arches instance, you must create an OAuth cli
     a "Strict" setting will not load a session cookie for users that follow a hyperlink or a 
     redirect from another site (e.g. from an external OAuth provider).
 
+Starting with version 8.2, desktop and other non-browser clients, such as GIS plugins, can sign users in through a browser using the OAuth 2.0 device authorization grant (RFC 8628). To turn this on, register a public application with the **Device Code** grant type and set its client id in your settings:
+
+.. code-block:: python
+
+    OAUTH_DEVICE_CLIENT_ID = "<your device client id>"
+
+Clients read this id from ``/auth/device_client_id``. Leave it empty to keep device sign-in off.
+
 
 
 Authentication
@@ -637,6 +645,23 @@ Resources
     .. code-block:: http
 
         HTTP/1.0 200 OK
+
+
+.. http:delete:: /api/tiles/{uuid:tile id}
+
+    deletes a single tile. Available starting with version 8.2.
+
+    It follows the same rules as the resource editor. Resource Reviewers can delete any tile. Other users can only delete tiles that are still provisional.
+
+    :reqheader Authorization: OAuth token for user authentication, see :ref:`/o/token <auth>`
+    :statuscode 403: the user is not permitted to edit this resource
+    :statuscode 404: the tile does not exist
+
+    **Example request**:
+
+    .. code-block:: none
+
+        curl -H "Authorization: Bearer {token}" -X DELETE http://localhost:8000/api/tiles/{tile id}
 
 
 Activity Stream

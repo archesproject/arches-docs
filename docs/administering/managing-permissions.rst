@@ -175,6 +175,20 @@ a member of as many different groups as needed.
 Feel free to make new groups as needed, but do not remove any of those listed above. Groups are also used in
 other aspects of permissions as described below.
 
+Starting with version 8.2, Arches checks a group's permissions rather than its name. Each default group has the role permission listed below. A group you create gets the same access when you give it the same permission in the Django admin.
+
+=========================  ==============================================================
+Default group              Role permission
+=========================  ==============================================================
+Application Administrator  Can administer map layers, spatial views and user preferences
+Graph Editor               Can use the Arches Designer
+RDM Administrator          Can manage the Reference Data Manager and controlled lists
+Resource Editor            Can use the resource editor
+Resource Exporter          Can export search results
+Resource Reviewer          Can review provisional edits
+System Administrator       Can edit system settings
+=========================  ==============================================================
+
 Resource Model Permissions
 -----------------------------
 Permissions are applied to each card and by default (under the default deny permission framework), the guest user (aka anonymous user) has no read privileges to all data.
