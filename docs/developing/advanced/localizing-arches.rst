@@ -62,6 +62,9 @@ After `gettext` is installed, continue with the following steps:
     # override this to permenantly display/hide the language switcher
     SHOW_LANGUAGE_SWITCH = len(LANGUAGES) > 1
 
+.. note::
+    Arches ships UI translations for Arabic (``ar``), Bulgarian (``bg``), Central Kurdish (``ckb``), French (``fr``), Hebrew (``he``), Indonesian (``id``), Russian (``ru``) and Urdu (``ur``). Indonesian was added in version 8.2.
+
 4. Now add this import statement to the top of your urls.py file:
 
 .. code-block:: python

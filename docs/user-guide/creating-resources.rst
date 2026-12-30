@@ -32,6 +32,8 @@ In some cases, cards will be nested within other cards, as in the example of add
 
    Created nested data in Arches.
 
+Starting with version 8.2, you can copy an existing resource. In the Resource Editor's manage menu, choose **Copy Resource** to make a copy and start editing it. The copy is a new resource with its own id, and links to other resources are copied as new relationships.
+
 Provisional Edits
 -----------------
 
