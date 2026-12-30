@@ -25,6 +25,8 @@ To configure a descriptor, you must first choose what card in the Resource Model
 | ``Building Name: <Name>`` | Building Name: Folsom School |
 +---------------------------+------------------------------+
 
+Starting with version 8.2, you can use the **Multi-Card Resource Descriptor** function to build a descriptor from nodes in more than one card. Refer to each node by its alias, for example ``<name> (<type>)``. When a card has several entries, the first one is used.
+
 .. important::
     After you define your descriptors, you must **Re-Index** to update all of the existing resources in your database. This could take a while, if you have a lot of resources (that's why it's best to do this step right away!).
 
