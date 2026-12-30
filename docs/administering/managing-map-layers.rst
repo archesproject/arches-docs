@@ -42,7 +42,7 @@ Overlays are the best way to incorporate map layers from external sources. On th
 Styling
 ```````
 
-Note that depending on the type of layer, there are different styling options. For styling reference, checkout the `MapBox Style Specification <https://www.mapbox.com/mapbox-gl-js/style-spec/#layers>`_.
+Note that depending on the type of layer, there are different styling options. For styling reference, checkout the `MapLibre Style Specification <https://maplibre.org/maplibre-style-spec/layers/>`_.
 
 Settings
 ````````

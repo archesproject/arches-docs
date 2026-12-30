@@ -166,10 +166,10 @@ The `create_package` command will help you get started by generating the folder 
         arches.json files representing branches
     graphs/resource_models
         arches.json files representing resource models
-    map_layers/mapbox_styles/overlays*
-        Each overlay should have a directory with a mapbox style as exported from mapbox including a `style.json` file, `license.txt` file and an `icons` directory
-    map_layers/mapbox_styles/basemaps*
-        Each basemap should have a directory with a mapbox style as exported from mapbox including a `style.json` file, `license.txt` file and an `icons` directory
+    map_layers/mapbox_spec_json/overlays*
+        Each overlay should have a directory with a MapLibre style including a `style.json` file, `license.txt` file and an `icons` directory
+    map_layers/mapbox_spec_json/basemaps*
+        Each basemap should have a directory with a MapLibre style including a `style.json` file, `license.txt` file and an `icons` directory
     map_layers/tile_server/overlays*
         Each overlay should have a directory with a `.vrt` file and `.xml` to style and configure the layer. Each file must share the same base name.
     map_layers/tile_server/basemaps*

@@ -180,14 +180,14 @@ Configure the Map Settings
 
 The first thing everyone wants to do is look at the map, so let's set this up first.
 
-1. Go to Mapbox.com and create a free account.
-2. Find your default API key (starts with ``pk.``) and copy it.
-3. Now go to ``localhost:8000/settings``.
-4. Login with the default credentials: **username**: ``admin`` **password**: ``admin``
-5. Find the **Default Map Settings**, and enter your *Mapbox API* Key there.
-6. Feel free to use the ``?`` in the top-right corner of the page to learn about all of the other settings, and change any that you like (heed warning below).
-7. Save the settings.
-8. Navigate to ``localhost:8000/search`` to make sure the basemap appears.
+Starting with version 8.2, Arches uses MapLibre and the default basemap needs no API key.
+
+1. Go to ``localhost:8000/settings``.
+2. Login with the default credentials: **username**: ``admin`` **password**: ``admin``
+3. Find the **Default Map Settings**.
+4. Feel free to use the ``?`` in the top-right corner of the page to learn about all of the other settings, and change any that you like (heed warning below).
+5. Save the settings.
+6. Navigate to ``localhost:8000/search`` to make sure the basemap appears.
 
 .. note::
 
