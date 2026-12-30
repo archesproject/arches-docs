@@ -14,13 +14,13 @@ These are the settings found at ``http://localhost:8000/settings``.
 Default Map Settings
 ====================
 
-*Mapbox API*
+*MapLibre*
 
-Arches uses the Mapbox mapping library for map display and data creation. Arches also supports Mapbox basemaps and other services.
+Arches uses the MapLibre mapping library for map display and data creation. Starting with version 8.2, the default basemaps need no API key.
 
-+ **Mapbox API Key (Optional)** - By default, Arches uses some basemap web services from Mapbox. You will need to `create a free API key <https://www.mapbox.com/help/create-api-access-token/>`_ (or "access token") for these services to be activated. Alternatively, you could remove all of the default basemaps and add your own, non-Mapbox layers.
-+ **Mapbox Sprites** - Path to Mapbox sprites (use default).
-+ **Mapbox Glyphs** - Path to Mapbox glyphs (use default).
++ **MapBox API Key (Deprecated)** - No longer used as of version 8.2. Leave it blank. It will be removed in a future release.
++ **MapLibre Sprites** - Path to MapLibre sprites (use default).
++ **MapLibre Glyphs** - Path to MapLibre glyphs (use default).
 
 *Project Extent*
 

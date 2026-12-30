@@ -19,11 +19,11 @@ MapBox Layers
 
 ``python manage.py packages -o add_mapbox_layer -j /path/to/mapbox_style.json -n "New MapBox Layer"``
 
-Arches allows you to make direct references to styles or layers that have been previously defined in `MapBox Studio <https://www.mapbox.com/studio/>`_. You can make entirely new basemap renderings, save them in your MapBox account, then download the style definition and use it here. Read more about `MapBox Styles <https://www.mapbox.com/help/studio-manual-styles/>`_. For more information on commands to create and delete MapBox layers see: :ref:`Creating and Deleting Map Layers`.
+Arches renders these layers with MapLibre GL JS, so the style JSON must follow the `MapLibre Style Specification <https://maplibre.org/maplibre-style-spec/>`_. Starting with version 8.2, ``mapbox://`` URLs are not supported. If you export a style from MapBox Studio, replace its tile, sprite and glyph URLs with ``https://`` URLs. For more information on commands to create and delete MapBox layers see: :ref:`Creating and Deleting Map Layers`.
 
-Additionally, you can take a MapBox JSON file and place any mapbox.js layer definition in the ``layers`` section, as long as you define its source in the ``sources`` section.
+Additionally, you can take a MapBox JSON file and place any layer definition in the ``layers`` section, as long as you define its source in the ``sources`` section.
 
-.. note:: One thing to be aware of when trying to cascade a WMS through a MapBox layer is that mapbox.js is `much pickier <https://github.com/mapbox/mapbox-gl-js/issues/2171>`_ about CORS than other js mapping libraries like Leaflet. To use an external WMS or tileset, you may be better off using a tileserver layer as described below. You can find WMS examples in the `arches4-geo-examples <https://github.com/legiongis/arches4-geo-examples>`_ repo.
+.. note:: One thing to be aware of when trying to cascade a WMS through a MapBox layer is that MapLibre GL JS is `much pickier <https://github.com/mapbox/mapbox-gl-js/issues/2171>`_ about CORS than other js mapping libraries like Leaflet. To use an external WMS or tileset, you may be better off using a tileserver layer as described below. You can find WMS examples in the `arches4-geo-examples <https://github.com/legiongis/arches4-geo-examples>`_ repo.
 
 
 Making Selectable Vector Layers
@@ -95,3 +95,12 @@ You can display custom HTML in the search map popup when a user hovers or clicks
 4. Add the overlay as you would any tileserver layer (see above).
 
 You will now be able to add this layer to the map see the markup defined in the 'feature_info_content' in the search map popup.
+
+Changing the Geocoder
+---------------------
+
+Starting with version 8.2, the map search box uses OpenStreetMap Nominatim by default, which needs no API key. Sites with heavy search traffic should check the `Nominatim usage policy <https://operations.osmfoundation.org/policies/nominatim/>`_. To use another service, override ``media/js/utils/maplibre-geocoder-api.js`` in your project with your own ``forwardGeocode`` function, and update ``geocoderAttribution`` to credit the new service.
+
+.. note::
+
+    Overriding the geocoder used by the Vue map component is a known issue, to be addressed in a future release.
