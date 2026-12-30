@@ -54,6 +54,8 @@ If one clicks on a given list, the Arches Controlled Lists user interface displa
 
 
 
+Starting with version 8.2, when you export more than one list, you can choose **Export each list as a separate file (downloads a .zip)** to get one SKOS file per list.
+
 **Note**: Additional user interface guidance is forthcoming.
 
 
