@@ -138,6 +138,21 @@ register a custom index
 
 See :ref:`Adding a Custom Index`
 
+compare the database with the search index
+------------------------------------------
+
+Starting with version 8.2, this command lists resources that are in the database but missing from the Elasticsearch resources index, or indexed but no longer in the database.
+
+.. code-block:: bash
+
+    python manage.py es_index_diff [--output-dir path] [--partitions {1|16|256}] [--include-system-settings]
+
+--output-dir  Directory for the reports. Default: ``./es_index_diff_<YYYYmmdd_HHMMSS>``
+--partitions  Number of partitions to split the work into. More partitions use less memory. Default: 16
+--include-system-settings  Also check the system settings resource, which Arches does not index.
+
+The command writes ``missing_from_es.csv``, ``orphaned_in_es.csv`` and ``summary.txt`` to the output directory. Run ``python manage.py es_index_diff --help`` for tuning options (``--slices``, ``--batch-size``, ``--request-timeout``, ``--scroll``).
+
 Import Commands
 ===============
 
@@ -205,6 +220,23 @@ Import resource to resource relations
 
 
 See :ref:`Importing Resource Relations`
+
+run a Bulk Data Manager module
+------------------------------
+.. code-block:: bash
+
+    python manage.py etl module_name [-s path_to_source_file] [-c config] [-ow] [-mp] [-mxp number] [--no-index]
+
+``module_name`` is an ETL module such as ``branch-excel-importer`` or ``arches-json-importer``. Run ``python manage.py etl --help`` for the full list.
+
+-s      The file to load.
+-c      The configuration for the module to run.
+-ow     Overwrite existing resources. Each resource in the file replaces the existing one, and its tiles not in the file are deleted.
+-mp     Use multiprocessing to index resources after loading.
+-mxp    Process pool size when using multiprocessing. Default: half the CPU count, rounded up.
+--no-index  Skip indexing resources after loading.
+
+The ``-ow``, ``-mp``, ``-mxp`` and ``--no-index`` options are new in version 8.2.
 
 Export Commands
 ===============
@@ -325,6 +357,19 @@ purge edit log
 -g  A Graph UUID to filter which edit log entries are removed.
 
 Removes all entries from the Arches Edit Log.
+
+recalculate descriptors
+-----------------------
+.. code-block:: bash
+
+    python manage.py resources calculate_descriptors [-g graph_id] [-t transaction_id] [-b batch_size] [-y]
+
+-g  A Graph UUID to limit recalculation to one resource model.
+-t  A transaction UUID to limit recalculation to resources changed in that transaction.
+-b  Number of resources to process per batch. Default: 2000
+-y  Forces this command to run without interactive confirmation.
+
+Starting with version 8.2, this command recalculates and saves the name, description and map popup descriptors of resource instances without reindexing Elasticsearch. Use it to fix stale or missing descriptors after a data migration.
 
 create mapping files
 --------------------

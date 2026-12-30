@@ -176,3 +176,14 @@ add this to your settings_local.py file
     }]
 
 Register your index in Elasticsearch: see :ref:`register a custom index`
+
+Running Arches Without Elasticsearch
+====================================
+
+Starting with version 8.2, you can set ``ELASTICSEARCH_ENABLED = False`` in your project's settings to run Arches without an Elasticsearch instance. This is for projects that provide their own search. When it is ``False``:
+
+- all indexing is discarded
+- the core search views return 404 and the search links are hidden
+- RDM concept search and term autocomplete return no results
+- Elasticsearch snapshot and restore are unavailable
+- the default allow permission framework cannot be used
