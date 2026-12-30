@@ -215,6 +215,15 @@ To configure what group new users are put into, add the following lines of code 
 If you would like to change which group new users are added to, replace 'Crowdsource Editor' with the group you would like to use.
 
 
+Setting the Landing Page After Login
+------------------------------------
+
+Starting with version 8.2, ``LOGIN_REDIRECT_URL`` sets the page users see after logging in when no other page was requested. It takes a URL name or path. Default: ``"home"``.
+
+.. code-block:: python
+
+    LOGIN_REDIRECT_URL = "search_home"
+
 Using Single Sign-On With an External OAuth Provider
 ----------------------------------------------------
 
