@@ -51,6 +51,14 @@ The Bulk Data Manager import tools support imports of data stored in CSV and Exc
 
     Bulk Data Manager export of an Excel template for the (example) "Collection or Set" resource model
 
+Starting with version 8.2, the Bulk Data Manager also includes an **Import Arches JSON** module for large loads of Arches JSON business data. It accepts a ``.json`` business data export, a ``.jsonl`` file with one resource per line, or a ``.zip`` of ``.json`` files. For very large loads, use ``.jsonl``. You can also run the importer from the command line:
+
+.. code-block:: bash
+
+    python manage.py etl arches-json-importer -s /path/to/export.jsonl
+
+The importer's help panel describes overwriting existing resources, undoing an import, skipping indexing and the command line options.
+
 
 To describe how to use the Bulk Data Manager to import data, we'll refer to the `Arches for Science <https://www.archesproject.org/arches-for-science/>`_ project *Collection or Set* resource model as an illustrative example. In the :ref:`Arches Designer`, the card for the *Name of Collection* branch of the *Collection or Set* resource model looks like this:
 
@@ -148,6 +156,8 @@ Editing operations require all or some of the following options:
 Export
 ======
 The **Export** tab of the Bulk Data Manager enables Arches administrators to make mass exports of resource instance data. The exported data will be in Excel workbooks. You choose to export data expressed in either a "Branch" or a "Tile" structure.
+
+Starting with version 8.2, the Branch and Tile exporters have an **Export Concepts as** option: **UUIDs**, **URIs** or **Labels**. URIs apply only to controlled list references. Concepts and domain values export as UUIDs. The Branch and Tile importers accept all three.
 
 .. figure:: ../images/bulk-data-export.gif
     :width: 100%
